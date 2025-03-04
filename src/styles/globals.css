@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure Ant Design styles take precedence over Tailwind */
+@layer base {
+  :root {
+    --primary-color: #FF69B4;
+    --primary-dark: #FF4DA6;
+    --primary-light: #FF85C2;
+    --navy: #1B2B65;
+  }
+
+  body {
+    @apply font-sans text-text-primary antialiased min-h-screen;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-navy;
+  }
+}
+
+/* Font Classes */
+.font-devanagari {
+  font-family: 'Mukta', sans-serif;
+}
+
+/* Header Menu Styles */
+.ant-menu-horizontal {
+  line-height: 40px !important;
+}
+
+.ant-menu-horizontal .ant-menu-item {
+  padding: 0 16px !important;
+  margin: 0 4px !important;
+}
+
+.ant-menu-horizontal > .ant-menu-item,
+.ant-menu-horizontal > .ant-menu-submenu {
+  color: white !important;
+  font-weight: 400 !important;
+}
+
+.ant-menu-horizontal > .ant-menu-item:hover,
+.ant-menu-horizontal > .ant-menu-submenu:hover {
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.ant-menu-horizontal > .ant-menu-item::after,
+.ant-menu-horizontal > .ant-menu-submenu::after {
+  display: none !important;
+}
+
+/* Language Selector Styles */
+.ant-select-selector {
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  background-color: transparent !important;
+}
+
+.ant-select-selection-item {
+  color: white !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  padding-right: 15px !important;
+}
+
+.ant-select-arrow {
+  color: white !important;
+  font-size: 12px !important;
+  right: 0 !important;
+}
+
+/* Base Layout Styles */
+html, 
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body > div#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100%;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Footer Styles */
+footer {
+  flex-shrink: 0;
+  background-color: var(--primary-color);
+  position: relative;
+  width: 100%;
+  min-height: 72px;
+  margin-top: auto;
+}
+
+footer h2 {
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+}
+
+footer p {
+  font-weight: 300;
+  color: white;
+  opacity: 0.95;
+}
+
+footer .font-devanagari {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Minister image styles */
+footer img {
+  filter: drop-shadow(0 -4px 6px rgba(0, 0, 0, 0.1));
+}
+
+/* Container styles to ensure proper spacing with absolute positioned image */
+footer .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom styles for Ant Design components */
+.ant-btn {
+  @apply inline-flex items-center justify-center;
+}
+
+.ant-input {
+  @apply rounded border-gray-300;
+}
+
+/* Login form container */
+.login-container {
+  @apply bg-primary rounded-lg p-8 text-white shadow-lg;
+}
+
+/* Hero section styles */
+.hero-section {
+  @apply relative min-h-[600px] overflow-hidden;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+}
+
+/* Mobile menu styles */
+.ant-drawer .ant-drawer-content {
+  @apply bg-white;
+}
+
+/* Reset some Tailwind styles that might conflict with Ant Design */
+html {
+  -webkit-tap-highlight-color: transparent;
+} 
