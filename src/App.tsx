@@ -1,42 +1,77 @@
-import React from 'react';
-import { ConfigProvider, theme } from 'antd';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import ErrorBoundary from './components/common/ErrorBoundary/ErrorBoundary';
-import Router from './routes';
-import { queryClient } from './queries/queryClient';
-import './styles/globals.css';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Layout, Select, Avatar } from 'antd';
+import DashboardSidebar from './components/layout/DashboardSidebar/DashboardSidebar';
+import RegistrationPage from './pages/calendar/RegistrationPage';
+
+const { Content, Sider, Header } = Layout;
 
 const App: React.FC = () => {
+  const [collapsed, setCollapsed] = useState(false);
+  const sidebarWidth = collapsed ? 80 : 200;
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <ConfigProvider
-        theme={{
-          algorithm: theme.defaultAlgorithm,
-          token: {
-            colorPrimary: '#FF69B4',
-            colorInfo: '#FF69B4',
-            borderRadius: 4,
-            fontFamily: 'Inter, system-ui, sans-serif',
-          },
-          components: {
-            Button: {
-              borderRadius: 4,
-              controlHeight: 40,
-            },
-            Input: {
-              borderRadius: 4,
-              controlHeight: 40,
-            },
-          },
-        }}
-      >
-        <ErrorBoundary>
-          <Router />
-        </ErrorBoundary>
-      </ConfigProvider>
-      <ReactQueryDevtools initialIsOpen={false} />
-    </QueryClientProvider>
+    <Router>
+      <Layout hasSider>
+        <Sider 
+          width={sidebarWidth} 
+          theme="light" 
+          className="fixed left-0 top-0 bottom-0 z-10"
+          collapsed={collapsed}
+          collapsible
+          onCollapse={setCollapsed}
+          trigger={null}
+          style={{ 
+            overflow: 'auto',
+            height: '100vh',
+            position: 'fixed',
+            borderRight: '1px solid #e5e7eb',
+            transition: 'all 0.2s'
+          }}
+        >
+          <DashboardSidebar 
+            collapsed={collapsed} 
+            onCollapse={setCollapsed}
+          />
+        </Sider>
+        <Layout style={{ 
+          marginLeft: sidebarWidth,
+          transition: 'margin-left 0.2s'
+        }}>
+          <Header 
+            className="fixed top-0 right-0 z-10 bg-white px-4 flex justify-between items-center h-16 border-b border-gray-200"
+            style={{ 
+              left: sidebarWidth,
+              transition: 'left 0.2s'
+            }}
+          >
+            <div className="flex items-center">
+              <span className="text-gray-600">Logged in as: Ujjwal</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                <span>Hon. Deputy Chief Minister Office</span>
+                <Avatar src="/avatar.png" />
+              </div>
+              <Select
+                defaultValue="English"
+                style={{ width: 100 }}
+                options={[
+                  { value: 'English', label: 'English' },
+                  { value: 'Marathi', label: 'मराठी' }
+                ]}
+              />
+            </div>
+          </Header>
+          <Content style={{ marginTop: 64 }}>
+            <Routes>
+              <Route path="/calendar/registration" element={<RegistrationPage />} />
+              {/* Add other routes here */}
+            </Routes>
+          </Content>
+        </Layout>
+      </Layout>
+    </Router>
   );
 };
 

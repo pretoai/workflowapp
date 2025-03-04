@@ -1,7 +1,6 @@
 import React from 'react';
 import { Input, Select, DatePicker, Button, Upload } from 'antd';
 import type { SelectProps } from 'antd';
-import type { Rule } from 'antd/es/form';
 
 export type FormElementType = 'text' | 'select' | 'date' | 'file' | 'button' | 'number' | 'email';
 
@@ -65,10 +64,13 @@ const FormElement: React.FC<FormElementProps> = ({
         return rule.message || `Maximum ${rule.max} characters allowed`;
       }
     }
+    return undefined;
   };
 
   const handleChange = (val: any) => {
-    onChange?.(val);
+    if (!validateInput(val)) {
+      onChange?.(val);
+    }
   };
 
   const renderInput = () => {
@@ -85,12 +87,13 @@ const FormElement: React.FC<FormElementProps> = ({
               onChange={(e) => handleChange(e.target.value)}
               disabled={disabled}
               status={error ? 'error' : ''}
+              className="w-full"
             />
             {showVerifyButton && (
               <Button
                 type="primary"
                 onClick={onButtonClick}
-                className="bg-[#F59E0B] hover:bg-[#D97706]"
+                className="bg-[#F59E0B] hover:bg-[#D97706] flex-shrink-0"
               >
                 Verify
               </Button>
@@ -100,13 +103,29 @@ const FormElement: React.FC<FormElementProps> = ({
       case 'select':
         return (
           <Select
-            placeholder={placeholder}
             value={value}
             onChange={handleChange}
+            placeholder={placeholder}
             options={options}
             disabled={disabled}
-            className="w-full"
             status={error ? 'error' : ''}
+            style={{ 
+              width: '100%',
+            }}
+            className="h-8 min-h-[32px]"
+            dropdownStyle={{ 
+              padding: '8px',
+              borderRadius: '6px',
+              minWidth: '200px',
+              zIndex: 1050
+            }}
+            listHeight={256}
+            optionFilterProp="label"
+            showSearch
+            allowClear
+            size="large"
+            getPopupContainer={(trigger) => trigger.parentNode}
+            rootClassName="custom-select"
           />
         );
       case 'date':
@@ -141,7 +160,13 @@ const FormElement: React.FC<FormElementProps> = ({
   };
 
   return (
-    <div className={`${className}`}>
+    <div 
+      className={`${className} w-full custom-form-element`} 
+      style={{ 
+        position: 'relative',
+        zIndex: type === 'select' ? 1 : 'auto'
+      }}
+    >
       <label className="block text-sm font-medium text-gray-700 mb-1">
         {label}
         {required && <span className="text-red-500 ml-1">*</span>}

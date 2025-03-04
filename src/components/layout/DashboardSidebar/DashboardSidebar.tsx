@@ -26,7 +26,8 @@ import {
   MedicineBoxOutlined,
   AppstoreOutlined,
   GlobalOutlined,
-  UserSwitchOutlined
+  UserSwitchOutlined,
+  ProjectOutlined
 } from '@ant-design/icons';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -64,9 +65,9 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'CALENDAR',
       key: 'calendar-group',
       children: [
-        getMenuItem('Calendar', 'calendar-main', <CalendarOutlined />, [
+        getMenuItem('Calendar', 'calendar', <CalendarOutlined />, [
           getMenuItem('Registration Form', 'calendar-registration', <FormOutlined />),
-          getMenuItem('Approved Calendar', 'calendar-approved', <CheckCircleOutlined />),
+          getMenuItem('Calendar View', 'calendar-view', <CalendarOutlined />),
         ]),
       ],
     },
@@ -77,7 +78,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'VISIT',
       key: 'visit-group',
       children: [
-        getMenuItem('Visit', 'visit-main', <CompassOutlined />, [
+        getMenuItem('Visit', 'visit', <CompassOutlined />, [
           getMenuItem('Approval', 'visit-approval', <CheckCircleOutlined />),
           getMenuItem('Calendar', 'visit-calendar', <CalendarOutlined />),
           getMenuItem('Approved Calendar', 'visit-approved', <CheckCircleOutlined />),
@@ -91,7 +92,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'MEETINGS',
       key: 'meetings-group',
       children: [
-        getMenuItem('Meetings', 'meetings-main', <TeamOutlined />, [
+        getMenuItem('Meetings', 'meetings', <TeamOutlined />, [
           getMenuItem('Approval', 'meetings-approval', <CheckCircleOutlined />),
           getMenuItem('Calendar', 'meetings-calendar', <CalendarOutlined />),
           getMenuItem('Approved Calendar', 'meetings-approved', <CheckCircleOutlined />),
@@ -105,7 +106,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'PROGRAM',
       key: 'program-group',
       children: [
-        getMenuItem('Program', 'program-main', <CalendarOutlined />, [
+        getMenuItem('Program', 'program', <ProjectOutlined />, [
           getMenuItem('Approval', 'program-approval', <CheckCircleOutlined />),
           getMenuItem('Calendar', 'program-calendar', <CalendarOutlined />),
           getMenuItem('Approved Calendar', 'program-approved', <CheckCircleOutlined />),
@@ -119,7 +120,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'MEDICAL ASSISTANCE CELL',
       key: 'mac-group',
       children: [
-        getMenuItem('MAC', 'mac-main', <FileTextOutlined />, [
+        getMenuItem('MAC', 'mac', <FileTextOutlined />, [
           getMenuItem('Application', 'mac-application', <FormOutlined />),
           getMenuItem('Scrutiny', 'mac-scrutiny', <FileTextOutlined />),
           getMenuItem('Approval', 'mac-approval', <CheckCircleOutlined />),
@@ -135,7 +136,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'E-TAPAL',
       key: 'tapal-group',
       children: [
-        getMenuItem('Inward/Outward', 'inward-outward', <MailOutlined />, [
+        getMenuItem('Inward/Outward', 'e-tapal', <MailOutlined />, [
           getMenuItem('Inward/Outward Lists', 'inward-outward-lists', <FileTextOutlined />),
         ]),
       ],
@@ -147,7 +148,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'LEGAL',
       key: 'legal-group',
       children: [
-        getMenuItem('Legal', 'legal-main', <BankOutlined />, [
+        getMenuItem('Legal', 'legal', <BankOutlined />, [
           getMenuItem('Legal List', 'legal-list', <FileTextOutlined />),
         ]),
       ],
@@ -159,7 +160,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       label: !collapsed && 'MASTERS',
       key: 'masters-group',
       children: [
-        getMenuItem('Masters', 'masters-main', <SettingOutlined />, [
+        getMenuItem('Masters', 'masters', <SettingOutlined />, [
           getMenuItem('Department Master', 'department-master', <ApartmentOutlined />),
           getMenuItem('Designation Master', 'designation-master', <CrownOutlined />),
           getMenuItem('Priority Master', 'priority-master', <FileProtectOutlined />),
@@ -187,15 +188,37 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       case 'calendar-registration':
         navigate('/calendar/registration');
         break;
-      case 'calendar-approved':
-        navigate('/calendar/approved');
+      case 'calendar-view':
+        navigate('/calendar/view');
         break;
-      // Add other routes as needed
+      case 'visit':
+        navigate('/visit');
+        break;
+      case 'meetings':
+        navigate('/meetings');
+        break;
+      case 'program':
+        navigate('/program');
+        break;
+      case 'mac':
+        navigate('/mac');
+        break;
+      case 'e-tapal':
+        navigate('/e-tapal');
+        break;
+      case 'legal':
+        navigate('/legal');
+        break;
+      case 'masters':
+        navigate('/masters');
+        break;
+      default:
+        break;
     }
   };
 
   return (
-    <aside className={`bg-white border-r border-gray-200 flex flex-col h-screen fixed z-50 transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
+    <div className="h-full flex flex-col">
       {/* Brand/Logo */}
       <div className="p-4 border-b border-gray-200 flex items-center justify-between h-16">
         {!collapsed && (
@@ -210,12 +233,11 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       </div>
 
       {/* Navigation Menu */}
-      <div className="flex-1 overflow-y-auto py-4">
+      <div className="flex-1 overflow-y-auto">
         <Menu
           mode="inline"
           defaultSelectedKeys={['dashboard']}
-          defaultOpenKeys={['calendar-main']}
-          selectedKeys={[location.pathname.split('/').pop() || 'dashboard']}
+          selectedKeys={[location.pathname.split('/')[1] || 'dashboard']}
           className="border-r-0"
           inlineCollapsed={collapsed}
           items={items}
@@ -243,7 +265,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
           </div>
         </div>
       )}
-    </aside>
+    </div>
   );
 };
 

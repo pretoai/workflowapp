@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import FormElement, { FormElementType, ValidationRule } from '../common/Form/FormElement';
-import { Button, Card, Table } from 'antd';
+import { Button, Table, Select, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+
+const { Title } = Typography;
 
 interface RegistrationFormData {
   id: string;
@@ -136,13 +138,14 @@ const RegistrationForm: React.FC = () => {
         name: 'office',
         value: formData.office,
         required: true,
+        className: 'col-span-1',
         placeholder: 'Select Office',
         options: [
-          { label: 'Select Office', value: '' },
-          { label: 'Office 1', value: 'office1' },
-          { label: 'Office 2', value: 'office2' },
+          { label: 'Mumbai Office', value: 'mumbai' },
+          { label: 'Pune Office', value: 'pune' },
+          { label: 'Nagpur Office', value: 'nagpur' },
+          { label: 'Nashik Office', value: 'nashik' }
         ],
-        className: 'col-span-1',
         rules: [{ required: true, message: 'Please select an office' }],
       },
       {
@@ -151,13 +154,15 @@ const RegistrationForm: React.FC = () => {
         name: 'district',
         value: formData.district,
         required: true,
-        placeholder: 'Select one',
-        options: [
-          { label: 'Select one', value: '' },
-          { label: 'District 1', value: 'district1' },
-          { label: 'District 2', value: 'district2' },
-        ],
         className: 'col-span-1',
+        placeholder: 'Select District',
+        options: [
+          { label: 'Mumbai', value: 'mumbai' },
+          { label: 'Pune', value: 'pune' },
+          { label: 'Thane', value: 'thane' },
+          { label: 'Nagpur', value: 'nagpur' },
+          { label: 'Nashik', value: 'nashik' }
+        ],
         rules: [{ required: true, message: 'Please select a district' }],
       },
       {
@@ -166,13 +171,14 @@ const RegistrationForm: React.FC = () => {
         name: 'taluka',
         value: formData.taluka,
         required: true,
-        placeholder: 'Select one',
+        className: 'col-span-1',
+        placeholder: 'Select Taluka',
         options: [
-          { label: 'Select one', value: '' },
           { label: 'Taluka 1', value: 'taluka1' },
           { label: 'Taluka 2', value: 'taluka2' },
+          { label: 'Taluka 3', value: 'taluka3' },
+          { label: 'Taluka 4', value: 'taluka4' }
         ],
-        className: 'col-span-1',
         rules: [{ required: true, message: 'Please select a taluka' }],
       },
     ],
@@ -407,52 +413,82 @@ const RegistrationForm: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
-      <Card className="shadow-sm">
-        <h2 className="text-2xl font-semibold mb-6">Registration Data</h2>
-        <form onSubmit={handleSubmit}>
-          {formElements.map((row, rowIndex) => (
-            <div key={rowIndex} className="grid grid-cols-4 gap-6 mb-6">
-              {row.map((element) => (
+    <div className="relative">
+      <form onSubmit={handleSubmit} className="relative">
+        {formElements.map((row, rowIndex) => (
+          <div 
+            key={rowIndex} 
+            className="grid grid-cols-4 gap-6 mb-6"
+            style={{ position: 'relative', zIndex: formElements.length - rowIndex }}
+          >
+            {row.map((element, elementIndex) => (
+              <div 
+                key={element.name}
+                style={{ 
+                  position: 'relative',
+                  zIndex: row.length - elementIndex 
+                }}
+              >
                 <FormElement
-                  key={element.name}
                   {...element}
                   error={errors[element.name]}
                   onChange={(value) => handleInputChange(element.name, value)}
                   onButtonClick={element.name === 'mobileNo' ? handleVerify : undefined}
+                  showVerifyButton={element.name === 'mobileNo'}
                 />
-              ))}
-            </div>
-          ))}
-          <div className="flex justify-start mt-6">
-            <Button type="primary" htmlType="submit" className="bg-[#6366F1] hover:bg-[#5558F0]">
-              Add
-            </Button>
+              </div>
+            ))}
           </div>
-        </form>
-      </Card>
+        ))}
+        <div className="mt-6">
+          <Button 
+            type="primary" 
+            htmlType="submit" 
+            className="bg-[#4F46E5] hover:bg-[#4338CA] h-8 px-4"
+          >
+            Add
+          </Button>
+        </div>
+      </form>
 
-      <Card className="shadow-sm">
+      <div className="mt-8 pt-8 border-t border-gray-200">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-xl font-semibold">Registration List</h3>
-          <div className="space-x-2">
-            <Button>CSV</Button>
-            <Button>Excel</Button>
-            <Button>Print</Button>
+          <Title level={5} className="m-0">Registration Data</Title>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center">
+              <span className="mr-2">Show</span>
+              <Select 
+                defaultValue="10" 
+                style={{ width: 70 }}
+                options={[
+                  { value: '10', label: '10' },
+                  { value: '25', label: '25' },
+                  { value: '50', label: '50' }
+                ]}
+              />
+              <span className="ml-2">entries</span>
+            </div>
+            <div className="flex gap-2">
+              <Button size="small">CSV</Button>
+              <Button size="small">Excel</Button>
+              <Button size="small">Print</Button>
+            </div>
           </div>
         </div>
         <Table
           columns={columns}
           dataSource={registrations}
           rowKey="id"
+          size="small"
           pagination={{
             total: registrations.length,
             pageSize: 10,
             showSizeChanger: true,
-            showTotal: (total) => `Showing 1 to 10 of ${total} entries`,
+            showTotal: (total, range) => `Showing ${range[0]} to ${range[1]} of ${total} entries`,
           }}
+          className="border border-gray-200"
         />
-      </Card>
+      </div>
     </div>
   );
 };

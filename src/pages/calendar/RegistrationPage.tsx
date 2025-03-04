@@ -1,14 +1,20 @@
 import React from 'react';
+import { Typography } from 'antd';
 import RegistrationForm from '../../components/forms/RegistrationForm';
+
+const { Title } = Typography;
 
 const RegistrationPage: React.FC = () => {
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800">Registration Form</h1>
-        <p className="text-sm text-gray-600">Create a new registration entry</p>
+    <div className="p-4">
+      <div className="mb-4">
+        <Title level={2} className="text-xl font-semibold text-gray-800 m-0">
+          Registration Data
+        </Title>
       </div>
-      <RegistrationForm />
+      <div className="bg-white rounded-lg p-4">
+        <RegistrationForm />
+      </div>
     </div>
   );
 };
