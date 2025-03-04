@@ -4,8 +4,21 @@ import { Layout, Select, Avatar } from 'antd';
 import DashboardSidebar from './components/layout/DashboardSidebar/DashboardSidebar';
 import RegistrationPage from './pages/calendar/RegistrationPage';
 import CalendarView from './pages/calendar/CalendarView';
+import Home from './pages/Home';
+import Dashboard from './pages/Dashboard/Dashboard';
 
 const { Content, Sider, Header } = Layout;
+
+const AppRoutes: React.FC = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/calendar/registration" element={<RegistrationPage />} />
+      <Route path="/calendar/view" element={<CalendarView />} />
+    </Routes>
+  );
+};
 
 const App: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -65,11 +78,7 @@ const App: React.FC = () => {
             </div>
           </Header>
           <Content style={{ marginTop: 64 }}>
-            <Routes>
-              <Route path="/calendar/registration" element={<RegistrationPage />} />
-              <Route path="/calendar/view" element={<CalendarView />} />
-              {/* Add other routes here */}
-            </Routes>
+            <AppRoutes />
           </Content>
         </Layout>
       </Layout>
