@@ -7,15 +7,30 @@ import {
   TeamOutlined,
   FileTextOutlined,
   MailOutlined,
-  BankOutlined
+  BankOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined
 } from '@ant-design/icons';
 
-const DashboardSidebar: React.FC = () => {
+interface DashboardSidebarProps {
+  collapsed: boolean;
+  onCollapse: (collapsed: boolean) => void;
+}
+
+const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollapse }) => {
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 flex flex-col">
+    <aside className={`bg-white border-r border-gray-200 flex flex-col h-screen fixed z-50 transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
       {/* Brand/Logo */}
-      <div className="p-4 border-b border-gray-200">
-        <h1 className="text-2xl font-devanagari font-bold text-primary">अजित पर्व</h1>
+      <div className="p-4 border-b border-gray-200 flex items-center justify-between h-16">
+        {!collapsed && (
+          <h1 className="text-2xl font-devanagari font-bold text-[#FF69B4]">अजित पर्व</h1>
+        )}
+        <button
+          onClick={() => onCollapse(!collapsed)}
+          className="text-gray-500 hover:text-primary p-1 rounded transition-colors"
+        >
+          {collapsed ? <MenuUnfoldOutlined className="text-lg" /> : <MenuFoldOutlined className="text-lg" />}
+        </button>
       </div>
 
       {/* Navigation Menu */}
@@ -23,7 +38,8 @@ const DashboardSidebar: React.FC = () => {
         <Menu
           mode="inline"
           defaultSelectedKeys={['dashboard']}
-          className="border-0"
+          className="h-full border-r-0"
+          inlineCollapsed={collapsed}
           items={[
             {
               key: 'dashboard',
@@ -70,23 +86,25 @@ const DashboardSidebar: React.FC = () => {
       </div>
 
       {/* Minister Profile */}
-      <div className="p-4 border-t border-gray-200">
-        <div className="flex items-center">
-          <img
-            src="/minister-profile.png"
-            alt="Minister"
-            className="w-12 h-12 rounded-full object-cover"
-          />
-          <div className="ml-3">
-            <h3 className="text-sm font-medium text-gray-900">
-              Hon. Deputy Chief
-            </h3>
-            <p className="text-xs text-gray-500">
-              Minister Office
-            </p>
+      {!collapsed && (
+        <div className="p-4 border-t border-gray-200 bg-gray-50">
+          <div className="flex items-center">
+            <img
+              src="/footer-lead.png"
+              alt="Minister"
+              className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-md"
+            />
+            <div className="ml-3">
+              <h3 className="text-sm font-medium text-gray-900">
+                Hon. Deputy Chief
+              </h3>
+              <p className="text-xs text-gray-500">
+                Minister Office
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </aside>
   );
 };
