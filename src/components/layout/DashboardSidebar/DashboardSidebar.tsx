@@ -1,7 +1,8 @@
 import React from 'react';
 import { Menu } from 'antd';
+import type { MenuProps } from 'antd';
 import {
-  DashboardOutlined,
+  BoxPlotOutlined,
   CalendarOutlined,
   CompassOutlined,
   TeamOutlined,
@@ -9,7 +10,23 @@ import {
   MailOutlined,
   BankOutlined,
   MenuFoldOutlined,
-  MenuUnfoldOutlined
+  MenuUnfoldOutlined,
+  FormOutlined,
+  CheckCircleOutlined,
+  SettingOutlined,
+  UserOutlined,
+  ApartmentOutlined,
+  CrownOutlined,
+  TeamOutlined as TeamOutlined2,
+  HomeOutlined,
+  EnvironmentOutlined,
+  BookOutlined,
+  ShopOutlined,
+  FileProtectOutlined,
+  MedicineBoxOutlined,
+  AppstoreOutlined,
+  GlobalOutlined,
+  UserSwitchOutlined
 } from '@ant-design/icons';
 
 interface DashboardSidebarProps {
@@ -17,7 +34,147 @@ interface DashboardSidebarProps {
   onCollapse: (collapsed: boolean) => void;
 }
 
+type MenuItem = Required<MenuProps>['items'][number];
+
 const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollapse }) => {
+  const getMenuItem = (
+    label: string,
+    key: string,
+    icon?: React.ReactNode,
+    children?: MenuItem[],
+    type?: 'group'
+  ): MenuItem => ({
+    label,
+    key,
+    icon,
+    children,
+    type,
+  } as MenuItem);
+
+  const items: MenuProps['items'] = [
+    getMenuItem('Dashboard', 'dashboard', <BoxPlotOutlined />),
+    
+    // Calendar Section
+    {
+      type: 'group',
+      label: !collapsed && 'CALENDAR',
+      key: 'calendar-group',
+      children: [
+        getMenuItem('Calendar', 'calendar-main', <CalendarOutlined />, [
+          getMenuItem('Registration Form', 'calendar-registration', <FormOutlined />),
+          getMenuItem('Approved Calendar', 'calendar-approved', <CheckCircleOutlined />),
+        ]),
+      ],
+    },
+
+    // Visit Section
+    {
+      type: 'group',
+      label: !collapsed && 'VISIT',
+      key: 'visit-group',
+      children: [
+        getMenuItem('Visit', 'visit-main', <CompassOutlined />, [
+          getMenuItem('Approval', 'visit-approval', <CheckCircleOutlined />),
+          getMenuItem('Calendar', 'visit-calendar', <CalendarOutlined />),
+          getMenuItem('Approved Calendar', 'visit-approved', <CheckCircleOutlined />),
+        ]),
+      ],
+    },
+
+    // Meetings Section
+    {
+      type: 'group',
+      label: !collapsed && 'MEETINGS',
+      key: 'meetings-group',
+      children: [
+        getMenuItem('Meetings', 'meetings-main', <TeamOutlined />, [
+          getMenuItem('Approval', 'meetings-approval', <CheckCircleOutlined />),
+          getMenuItem('Calendar', 'meetings-calendar', <CalendarOutlined />),
+          getMenuItem('Approved Calendar', 'meetings-approved', <CheckCircleOutlined />),
+        ]),
+      ],
+    },
+
+    // Program Section
+    {
+      type: 'group',
+      label: !collapsed && 'PROGRAM',
+      key: 'program-group',
+      children: [
+        getMenuItem('Program', 'program-main', <CalendarOutlined />, [
+          getMenuItem('Approval', 'program-approval', <CheckCircleOutlined />),
+          getMenuItem('Calendar', 'program-calendar', <CalendarOutlined />),
+          getMenuItem('Approved Calendar', 'program-approved', <CheckCircleOutlined />),
+        ]),
+      ],
+    },
+
+    // Medical Assistance Cell Section
+    {
+      type: 'group',
+      label: !collapsed && 'MEDICAL ASSISTANCE CELL',
+      key: 'mac-group',
+      children: [
+        getMenuItem('MAC', 'mac-main', <FileTextOutlined />, [
+          getMenuItem('Application', 'mac-application', <FormOutlined />),
+          getMenuItem('Scrutiny', 'mac-scrutiny', <FileTextOutlined />),
+          getMenuItem('Approval', 'mac-approval', <CheckCircleOutlined />),
+          getMenuItem('Reports', 'mac-reports', <FileTextOutlined />),
+          getMenuItem('Disburse Calendar', 'mac-disburse', <CalendarOutlined />),
+        ]),
+      ],
+    },
+
+    // E-TAPAL Section
+    {
+      type: 'group',
+      label: !collapsed && 'E-TAPAL',
+      key: 'tapal-group',
+      children: [
+        getMenuItem('Inward/Outward', 'inward-outward', <MailOutlined />, [
+          getMenuItem('Inward/Outward Lists', 'inward-outward-lists', <FileTextOutlined />),
+        ]),
+      ],
+    },
+
+    // Legal Section
+    {
+      type: 'group',
+      label: !collapsed && 'LEGAL',
+      key: 'legal-group',
+      children: [
+        getMenuItem('Legal', 'legal-main', <BankOutlined />, [
+          getMenuItem('Legal List', 'legal-list', <FileTextOutlined />),
+        ]),
+      ],
+    },
+
+    // Masters Section
+    {
+      type: 'group',
+      label: !collapsed && 'MASTERS',
+      key: 'masters-group',
+      children: [
+        getMenuItem('Masters', 'masters-main', <SettingOutlined />, [
+          getMenuItem('Department Master', 'department-master', <ApartmentOutlined />),
+          getMenuItem('Designation Master', 'designation-master', <CrownOutlined />),
+          getMenuItem('Priority Master', 'priority-master', <FileProtectOutlined />),
+          getMenuItem('Officer Master', 'officer-master', <UserOutlined />),
+          getMenuItem('Officer Groups', 'officer-groups', <TeamOutlined2 />),
+          getMenuItem('Village Master', 'village-master', <HomeOutlined />),
+          getMenuItem('Constituency Master', 'constituency-master', <EnvironmentOutlined />),
+          getMenuItem('Reference Master', 'reference-master', <BookOutlined />),
+          getMenuItem('Industries Master', 'industries-master', <ShopOutlined />),
+          getMenuItem('Document Type Master', 'document-type-master', <FileTextOutlined />),
+          getMenuItem('Hospital Master', 'hospital-master', <MedicineBoxOutlined />),
+          getMenuItem('Scheme Master', 'scheme-master', <AppstoreOutlined />),
+          getMenuItem('District Master', 'district-master', <GlobalOutlined />),
+          getMenuItem('Role Master', 'role-master', <UserSwitchOutlined />),
+        ]),
+      ],
+    },
+  ];
+
   return (
     <aside className={`bg-white border-r border-gray-200 flex flex-col h-screen fixed z-50 transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
       {/* Brand/Logo */}
@@ -34,54 +191,14 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       </div>
 
       {/* Navigation Menu */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto py-4">
         <Menu
           mode="inline"
           defaultSelectedKeys={['dashboard']}
-          className="h-full border-r-0"
+          defaultOpenKeys={['calendar-main', 'visit-main', 'meetings-main', 'program-main']}
+          className="border-r-0"
           inlineCollapsed={collapsed}
-          items={[
-            {
-              key: 'dashboard',
-              icon: <DashboardOutlined />,
-              label: 'Dashboard',
-            },
-            {
-              key: 'calendar',
-              icon: <CalendarOutlined />,
-              label: 'Calendar',
-            },
-            {
-              key: 'visit',
-              icon: <CompassOutlined />,
-              label: 'Visit',
-            },
-            {
-              key: 'meetings',
-              icon: <TeamOutlined />,
-              label: 'Meetings',
-            },
-            {
-              key: 'program',
-              icon: <CalendarOutlined />,
-              label: 'Program',
-            },
-            {
-              key: 'mac',
-              icon: <FileTextOutlined />,
-              label: 'MAC',
-            },
-            {
-              key: 'inward-outward',
-              icon: <MailOutlined />,
-              label: 'Inward/Outward',
-            },
-            {
-              key: 'legal',
-              icon: <BankOutlined />,
-              label: 'Legal',
-            },
-          ]}
+          items={items}
         />
       </div>
 
