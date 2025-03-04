@@ -1,0 +1,51 @@
+.data-table-wrapper {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+}
+
+.table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.custom-table .ant-table-thead > tr > th {
+  background: #f9fafb;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.custom-table .ant-table-tbody > tr > td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.custom-table .ant-table-tbody > tr:hover > td {
+  background: #f9fafb;
+}
+
+.custom-table .ant-pagination {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.custom-table .ant-table-column-sorter {
+  color: #6b7280;
+}
+
+.custom-table .ant-table-column-title {
+  flex: initial;
+  margin-right: 8px;
+}
+
+.table-controls .ant-btn {
+  height: 32px;
+  padding: 4px 15px;
+  font-size: 14px;
+} 

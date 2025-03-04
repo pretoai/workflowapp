@@ -27,7 +27,11 @@ const Dashboard: React.FC = () => {
         <MedicalAssistanceCard />
         <MeetingManagementCard />
         <LegalCaseManagementCard />
-        <InwardOutwardCard />
+        <InwardOutwardCard 
+          title="Inward Applications" 
+          count={10} 
+          description="Total inward applications received" 
+        />
       </div>
 
       {/* Calendar Section */}

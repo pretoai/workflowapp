@@ -29,7 +29,7 @@ import {
   UserSwitchOutlined,
   ProjectOutlined
 } from '@ant-design/icons';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 interface DashboardSidebarProps {
   collapsed: boolean;
@@ -57,7 +57,11 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
   } as MenuItem);
 
   const items: MenuProps['items'] = [
-    getMenuItem('Dashboard', 'dashboard', <BoxPlotOutlined />),
+    {
+      key: 'dashboard',
+      icon: <BoxPlotOutlined />,
+      label: <Link to="/dashboard">Dashboard</Link>,
+    },
     
     // Calendar Section
     {
@@ -107,6 +111,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
       key: 'program-group',
       children: [
         getMenuItem('Program', 'program', <ProjectOutlined />, [
+          getMenuItem('Create Program', 'program-create', <FormOutlined />),
           getMenuItem('Approval', 'program-approval', <CheckCircleOutlined />),
           getMenuItem('Calendar', 'program-calendar', <CalendarOutlined />),
           getMenuItem('Approved Calendar', 'program-approved', <CheckCircleOutlined />),
@@ -181,40 +186,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
   ];
 
   const handleMenuClick: MenuProps['onClick'] = (e) => {
-    switch (e.key) {
-      case 'dashboard':
-        navigate('/');
-        break;
-      case 'calendar-registration':
-        navigate('/calendar/registration');
-        break;
-      case 'calendar-view':
-        navigate('/calendar/view');
-        break;
-      case 'visit':
-        navigate('/visit');
-        break;
-      case 'meetings':
-        navigate('/meetings');
-        break;
-      case 'program':
-        navigate('/program');
-        break;
-      case 'mac':
-        navigate('/mac');
-        break;
-      case 'e-tapal':
-        navigate('/e-tapal');
-        break;
-      case 'legal':
-        navigate('/legal');
-        break;
-      case 'masters':
-        navigate('/masters');
-        break;
-      default:
-        break;
-    }
+    navigate(e.key);
   };
 
   return (

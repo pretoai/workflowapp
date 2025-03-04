@@ -6,6 +6,20 @@ import RegistrationPage from './pages/calendar/RegistrationPage';
 import CalendarView from './pages/calendar/CalendarView';
 import Home from './pages/Home';
 import Dashboard from './pages/Dashboard/Dashboard';
+import VisitApproval from './pages/visit/VisitApproval';
+import VisitCalendar from './pages/visit/VisitCalendar';
+import VisitApprovedCalendar from './pages/visit/VisitApprovedCalendar';
+import MeetingCalendar from './pages/meetings/MeetingCalendar';
+import MeetingApproval from './pages/meetings/MeetingApproval';
+import MeetingApprovedCalendar from './pages/meetings/MeetingApprovedCalendar';
+import ProgramCalendar from './pages/program/ProgramCalendar';
+import ProgramApproval from './pages/program/ProgramApproval';
+import ProgramApprovedCalendar from './pages/program/ProgramApprovedCalendar';
+import CreateProgram from './pages/program/CreateProgram';
+import MacApplication from './pages/mac/MacApplication';
+import MacScrutiny from './pages/mac/MacScrutiny';
+import MacApproval from './pages/mac/MacApproval';
+import MacReports from './pages/mac/MacReports';
 
 const { Content, Sider, Header } = Layout;
 
@@ -16,6 +30,20 @@ const AppRoutes: React.FC = () => {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/calendar/registration" element={<RegistrationPage />} />
       <Route path="/calendar/view" element={<CalendarView />} />
+      <Route path="/visit/approval" element={<VisitApproval />} />
+      <Route path="/visit/calendar" element={<VisitCalendar />} />
+      <Route path="/visit/approved" element={<VisitApprovedCalendar />} />
+      <Route path="/meetings/approval" element={<MeetingApproval />} />
+      <Route path="/meetings/calendar" element={<MeetingCalendar />} />
+      <Route path="/meetings/approved" element={<MeetingApprovedCalendar />} />
+      <Route path="/program/create" element={<CreateProgram />} />
+      <Route path="/program/approval" element={<ProgramApproval />} />
+      <Route path="/program/calendar" element={<ProgramCalendar />} />
+      <Route path="/program/approved" element={<ProgramApprovedCalendar />} />
+      <Route path="/mac/application" element={<MacApplication />} />
+      <Route path="/mac/scrutiny" element={<MacScrutiny />} />
+      <Route path="/mac/approval" element={<MacApproval />} />
+      <Route path="/mac/reports" element={<MacReports />} />
     </Routes>
   );
 };

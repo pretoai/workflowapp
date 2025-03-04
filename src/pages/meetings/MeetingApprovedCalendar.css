@@ -1,0 +1,62 @@
+.custom-calendar {
+  padding: 24px;
+}
+
+.events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-item {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.event-item.approved {
+  background-color: #1890ff;  /* Blue color for meetings */
+  color: white;
+}
+
+/* Day cell styles */
+.ant-picker-calendar-date-content {
+  height: 80px;
+  overflow-y: auto;
+}
+
+/* Hover effect for events */
+.event-item:hover {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* Custom scrollbar for event list */
+.ant-picker-calendar-date-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ant-picker-calendar-date-content::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+.ant-picker-calendar-date-content::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 2px;
+}
+
+/* Today's cell highlight */
+.ant-picker-calendar-date-today {
+  border-color: #1890ff !important;
+}
+
+/* Selected date styles */
+.ant-picker-calendar-date-selected {
+  background: #e6f7ff !important;
+} 
