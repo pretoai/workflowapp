@@ -3,7 +3,7 @@ import { ConfigProvider, theme } from 'antd';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import ErrorBoundary from './components/common/ErrorBoundary/ErrorBoundary';
-import Home from './pages/Home/Home';
+import Router from './routes';
 import { queryClient } from './queries/queryClient';
 import './styles/globals.css';
 
@@ -32,7 +32,7 @@ const App: React.FC = () => {
         }}
       >
         <ErrorBoundary>
-          <Home />
+          <Router />
         </ErrorBoundary>
       </ConfigProvider>
       <ReactQueryDevtools initialIsOpen={false} />

@@ -169,4 +169,122 @@ footer .container {
 /* Reset some Tailwind styles that might conflict with Ant Design */
 html {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Dashboard Calendar Styles */
+.dashboard-calendar.ant-picker-calendar {
+  background: white;
+  border-radius: 8px;
+}
+
+.dashboard-calendar .ant-picker-calendar-header {
+  padding: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dashboard-calendar .ant-picker-cell {
+  padding: 4px 0;
+}
+
+.dashboard-calendar .ant-picker-calendar-date {
+  height: 100%;
+  margin: 0 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.dashboard-calendar .ant-picker-calendar-date-today {
+  border-color: var(--primary-color);
+}
+
+.dashboard-calendar .ant-picker-calendar-date-value {
+  font-weight: 500;
+}
+
+.dashboard-calendar .ant-picker-calendar-date:hover {
+  background: #ffeef7;
+}
+
+.dashboard-calendar .ant-radio-group {
+  margin-left: auto;
+}
+
+.dashboard-calendar .ant-picker-calendar-header .ant-radio-button-wrapper {
+  border-color: #e5e7eb;
+}
+
+.dashboard-calendar .ant-picker-calendar-header .ant-radio-button-wrapper-checked {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+/* Dashboard Styles */
+.dashboard-layout {
+  @apply min-h-screen bg-gray-50;
+}
+
+.dashboard-sidebar {
+  @apply fixed left-0 top-0 h-full w-64 bg-white shadow-sm z-10;
+}
+
+.dashboard-sidebar .ant-menu {
+  @apply h-full border-r-0;
+}
+
+.dashboard-sidebar .ant-menu-item {
+  @apply h-12 leading-[48px] mb-1;
+}
+
+.dashboard-sidebar .ant-menu-item.ant-menu-item-selected {
+  @apply bg-pink-50 text-primary;
+}
+
+.dashboard-sidebar .ant-menu-item:hover {
+  @apply bg-pink-50 !important;
+}
+
+.dashboard-sidebar .ant-menu-item .anticon {
+  @apply text-lg;
+}
+
+.dashboard-content {
+  @apply ml-64 flex-1 p-6;
+}
+
+/* Stats Card Styles */
+.stat-card {
+  @apply bg-white rounded-lg shadow-sm hover:shadow-md transition-all;
+}
+
+.stat-card .ant-card-head {
+  @apply border-b border-gray-100;
+}
+
+.stat-card .ant-card-head-title {
+  @apply text-lg font-medium;
+}
+
+/* Chart Styles */
+.recharts-default-tooltip {
+  @apply bg-white/90 border border-gray-200 shadow-lg !important;
+}
+
+/* Calendar Additional Styles */
+.dashboard-calendar .ant-picker-calendar-date-content {
+  height: 80px !important;
+}
+
+.dashboard-calendar .ant-picker-calendar-date.ant-picker-calendar-date-today {
+  @apply bg-pink-50;
+}
+
+.dashboard-calendar .ant-picker-calendar-date.ant-picker-calendar-date-selected {
+  @apply bg-primary/10;
+}
+
+/* Badge Styles */
+.ant-badge-count {
+  @apply font-medium;
 } 
