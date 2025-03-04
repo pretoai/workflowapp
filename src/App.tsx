@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Layout, Select, Avatar } from 'antd';
 import DashboardSidebar from './components/layout/DashboardSidebar/DashboardSidebar';
 import RegistrationPage from './pages/calendar/RegistrationPage';
+import CalendarView from './pages/calendar/CalendarView';
 
 const { Content, Sider, Header } = Layout;
 
@@ -66,6 +67,7 @@ const App: React.FC = () => {
           <Content style={{ marginTop: 64 }}>
             <Routes>
               <Route path="/calendar/registration" element={<RegistrationPage />} />
+              <Route path="/calendar/view" element={<CalendarView />} />
               {/* Add other routes here */}
             </Routes>
           </Content>
