@@ -28,6 +28,7 @@ import {
   GlobalOutlined,
   UserSwitchOutlined
 } from '@ant-design/icons';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 interface DashboardSidebarProps {
   collapsed: boolean;
@@ -37,6 +38,9 @@ interface DashboardSidebarProps {
 type MenuItem = Required<MenuProps>['items'][number];
 
 const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollapse }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const getMenuItem = (
     label: string,
     key: string,
@@ -175,6 +179,21 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
     },
   ];
 
+  const handleMenuClick: MenuProps['onClick'] = (e) => {
+    switch (e.key) {
+      case 'dashboard':
+        navigate('/');
+        break;
+      case 'calendar-registration':
+        navigate('/calendar/registration');
+        break;
+      case 'calendar-approved':
+        navigate('/calendar/approved');
+        break;
+      // Add other routes as needed
+    }
+  };
+
   return (
     <aside className={`bg-white border-r border-gray-200 flex flex-col h-screen fixed z-50 transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
       {/* Brand/Logo */}
@@ -195,10 +214,12 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ collapsed, onCollap
         <Menu
           mode="inline"
           defaultSelectedKeys={['dashboard']}
-          defaultOpenKeys={['calendar-main', 'visit-main', 'meetings-main', 'program-main']}
+          defaultOpenKeys={['calendar-main']}
+          selectedKeys={[location.pathname.split('/').pop() || 'dashboard']}
           className="border-r-0"
           inlineCollapsed={collapsed}
           items={items}
+          onClick={handleMenuClick}
         />
       </div>
 
